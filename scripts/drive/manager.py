@@ -7,8 +7,13 @@ directory errors in restricted environments.
 """
 
 import os
+import tempfile as _tempfile
 import tempfile
 from pathlib import Path
+
+_PROJECT_TMP = Path(__file__).resolve().parents[2] / "tmp"
+_PROJECT_TMP.mkdir(parents=True, exist_ok=True)
+tempfile.tempdir = str(_PROJECT_TMP)
 
 # Project root: two levels up from this file (scripts/drive/manager.py -> root)
 ROOT = Path(__file__).resolve().parent.parent.parent
